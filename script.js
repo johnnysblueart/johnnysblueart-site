@@ -59,7 +59,7 @@ function openViewer(id, push = true) {
 async function init() {
   let data;
   try {
-    data = await (await fetch('products.json')).json();
+    data = await (await fetch('products.json?v=2', { cache: 'no-cache' })).json();
   } catch (e) {
     document.querySelectorAll('.row').forEach(r => r.remove());
     document.querySelector('.intro').insertAdjacentHTML('beforeend',
