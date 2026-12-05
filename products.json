@@ -1,21 +1,148 @@
 {
   "products": [
     {
+      "id": "all-at-once",
+      "title": "All at Once",
+      "year": 2026,
+      "medium": "Acrylic and oil stick on canvas",
+      "size": "36 x 48 x 2 in",
+      "widthIn": 36,
+      "priceUSD": 4500,
+      "status": "available",
+      "series": "characters",
+      "image": "assets/all-at-once.jpg",
+      "gallery": [
+        "assets/all-at-once-view-2.jpg",
+        "assets/all-at-once-view-3.jpg",
+        "assets/all-at-once-view-4.jpg",
+        "assets/all-at-once-view-1.jpg"
+      ],
+      "description": "Everything hitting at the same time. That's what this one is.",
+      "shipping": "Hangs without a frame. Shipping is quoted before you pay."
+    },
+    {
+      "id": "fair-enough",
+      "title": "Fair Enough",
+      "year": 2026,
+      "medium": "Acrylic and oil stick on canvas",
+      "size": "24 x 36 x 2 in",
+      "widthIn": 24,
+      "priceUSD": 2500,
+      "status": "available",
+      "series": "characters",
+      "image": "assets/fair-enough.jpg",
+      "gallery": [
+        "assets/fair-enough-view-2.jpg",
+        "assets/fair-enough-view-1.jpg"
+      ],
+      "description": "Carrying something you never agreed to carry, and telling yourself that's fair.",
+      "shipping": "Hangs without a frame. Shipping is quoted before you pay."
+    },
+    {
+      "id": "recess",
+      "title": "Recess",
+      "year": 2026,
+      "medium": "Acrylic and oil stick on canvas",
+      "size": "24 x 36 x 2 in",
+      "widthIn": 24,
+      "priceUSD": 2500,
+      "status": "available",
+      "series": "characters",
+      "image": "assets/recess.jpg",
+      "gallery": [
+        "assets/recess-view-2.jpg",
+        "assets/recess-view-1.jpg"
+      ],
+      "description": "This one was just play. No weight on it.",
+      "shipping": "Hangs without a frame. Shipping is quoted before you pay."
+    },
+    {
+      "id": "on-pause",
+      "title": "On Pause",
+      "year": 2026,
+      "medium": "Acrylic and oil stick on canvas",
+      "size": "24 x 36 x 2 in",
+      "widthIn": 24,
+      "priceUSD": 2500,
+      "status": "available",
+      "series": "characters",
+      "image": "assets/on-pause.jpg",
+      "gallery": [
+        "assets/on-pause-view-2.jpg",
+        "assets/on-pause-view-1.jpg"
+      ],
+      "description": "A paused VHS tape, picture warped. Stuck between one moment and the next.",
+      "shipping": "Hangs without a frame. Shipping is quoted before you pay."
+    },
+    {
+      "id": "first-crush",
+      "title": "First Crush",
+      "year": 2026,
+      "medium": "Acrylic and oil stick on canvas",
+      "size": "24 x 36 x 2 in",
+      "widthIn": 24,
+      "priceUSD": 2500,
+      "status": "available",
+      "series": "characters",
+      "image": "assets/first-crush.jpg",
+      "gallery": [
+        "assets/first-crush-view-2.jpg",
+        "assets/first-crush-view-3.jpg",
+        "assets/first-crush-view-1.jpg"
+      ],
+      "description": "First love, the kid version. Scribbled where it didn't know what it was doing yet.",
+      "shipping": "Hangs without a frame. Shipping is quoted before you pay."
+    },
+    {
+      "id": "what-i-didnt-see",
+      "title": "What I Didn't See",
+      "year": 2026,
+      "medium": "Acrylic and oil stick on canvas",
+      "size": "24 x 36 x 2 in",
+      "widthIn": 24,
+      "priceUSD": 2500,
+      "status": "available",
+      "series": "characters",
+      "image": "assets/what-i-didnt-see.jpg",
+      "gallery": [
+        "assets/what-i-didnt-see-view-2.jpg",
+        "assets/what-i-didnt-see-view-1.jpg"
+      ],
+      "description": "The eyes are crossed out for everything I didn't see back then.",
+      "shipping": "Hangs without a frame. Shipping is quoted before you pay."
+    },
+    {
       "id": "untitled-3",
       "title": "Untitled #3",
       "year": 2025,
-      "medium": "Oil on Heavy Cotton Canvas",
-      "size": "72\u00d760\u00d72 in",
-      "priceUSD": 4000,
+      "medium": "Oil on heavy cotton canvas",
+      "size": "72 x 60 x 2 in",
+      "widthIn": 72,
+      "priceUSD": 6500,
       "status": "available",
-      "image": "assets/IMG_0934.jpeg",
+      "series": "earlier",
+      "image": "assets/untitled-3.jpg",
       "gallery": [
-        "assets/placeholder.jpg"
+        "assets/untitled-3-view-0934.jpg",
+        "assets/untitled-3-view-0939.jpg",
+        "assets/untitled-3-view-0943.jpg",
+        "assets/untitled-3-view-0944.jpg",
+        "assets/untitled-3-view-0945.jpg",
+        "assets/untitled-3-view-0948.jpg",
+        "assets/untitled-3-view-0935.jpg",
+        "assets/untitled-3-view-0936.jpg"
       ],
       "description": "Large-scale oil on heavy cotton canvas. Museum-quality materials and scale for expansive spaces.",
-      "shipping": "Crated & shipped via fine art freight. US est. $400\u2013$600; international quoted.",
-      "inquiryEmail": "blueartjohnny@gmail.com",
+      "shipping": "Crated and shipped via fine art freight. US estimate $400 to $600; international quoted.",
       "paypal": "https://www.paypal.me/blueartjohnny?locale.x=en_US"
     }
+  ],
+  "earlier": [
+    "assets/earlier-0963.jpg",
+    "assets/earlier-0951.jpg",
+    "assets/earlier-0968.jpg",
+    "assets/earlier-0975.jpg",
+    "assets/earlier-6266.jpg",
+    "assets/earlier-3042.jpg"
   ]
 }

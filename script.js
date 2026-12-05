@@ -1,36 +1,99 @@
-async function loadProducts(){
-  const res = await fetch('products.json'); const data = await res.json();
-  const products = data.products, gallery = document.getElementById('masonry'), grid = document.getElementById('products');
-  products.forEach(p=>{ const img=document.createElement('img'); img.src=p.image; img.alt=p.title; img.loading='lazy'; img.addEventListener('click',()=>openModal(p)); gallery.appendChild(img); });
-  products.filter(p=>p.status==='available').forEach(p=>{ const card=document.createElement('div'); card.className='card'; card.innerHTML=`
-    <img src="${p.image}" alt="${p.title}">
-    <div class="pad">
-      <h4>${p.title}</h4>
-      <div class="price">$${p.priceUSD.toLocaleString()}</div>
-      <div class="meta">${p.size} • ${p.medium}</div>
-    </div>
-    <button>View details</button>`; card.querySelector('button').addEventListener('click',()=>openModal(p)); grid.appendChild(card); });
+// Johnny's Blue Art
+// Paintings are listed in products.json. To add, remove or mark one sold,
+// edit that file; nothing in here needs to change.
+
+const EMAIL = 'blueartjohnny@gmail.com';
+const INSTAGRAM = 'https://instagram.com/johnnys_blue_art';
+
+const money = n => '$' + Number(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mailto = p => `mailto:${EMAIL}?subject=${encodeURIComponent('Inquiry: ' + p.title)}`;
+
+let byId = {};
+
+function pieceEl(p) {
+  const el = document.createElement('article');
+  el.className = 'piece';
+  el.id = 'piece-' + p.id;
+  el.style.setProperty('--w', p.widthIn || 24);
+  const sold = p.status !== 'available';
+  el.innerHTML = `
+    <button class="canvas" type="button" aria-label="View ${esc(p.title)}">
+      <img src="${esc(p.image)}" alt="${esc(p.title)}, ${esc(p.medium.toLowerCase())}" loading="lazy">
+    </button>
+    <div class="label">
+      <h3>${esc(p.title)}</h3>
+      <p class="specs">${esc(p.medium)}<br>${esc(p.size)}, ${esc(p.year)}</p>
+      <p class="price">${sold ? 'Sold' : money(p.priceUSD)}</p>
+      <button type="button">View details</button>
+    </div>`;
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => openViewer(p.id)));
+  return el;
 }
-function openModal(p){
-  const modal=document.getElementById('modal'); let body=document.getElementById('modalBody');
-  if(!body){ body=document.createElement('div'); body.id='modalBody'; document.querySelector('.modal-content').appendChild(body); }
-  body.className='modal-body';
-  const imageHTML = p.gallery && p.gallery.length>1 ? p.gallery.map(img=>`<img src="${img}" alt="${p.title}">`).join('') : `<img src="${p.image}" alt="${p.title}">`;
-  body.innerHTML=`<div class="modal-grid"><div>${imageHTML}</div><div class="buybox">
-    <h4 class="title">${p.title}</h4>
-    <div class="price">$${p.priceUSD.toLocaleString()}</div>
-    <div class="meta">${p.size} • ${p.medium} • ${p.year}</div>
-    <p>${p.description||''}</p>
+
+function openViewer(id, push = true) {
+  const p = byId[id];
+  if (!p) return;
+  const dlg = document.getElementById('viewer');
+  const sold = p.status !== 'available';
+  document.getElementById('viewerImages').innerHTML =
+    [p.image, ...(p.gallery || [])].map(src => `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`).join('');
+  document.getElementById('viewerInfo').innerHTML = `
+    <h2 id="viewerTitle">${esc(p.title)}</h2>
+    <p class="specs">${esc(p.medium)}<br>${esc(p.size)}, ${esc(p.year)}</p>
+    <p class="price">${sold ? 'Sold' : money(p.priceUSD)}</p>
+    <p>${esc(p.description || '')}</p>
+    <p>Original, one of one. No prints.</p>
     <div class="actions">
-      <a class="primary" href="${p.paypal||'#'}" target="_blank" rel="noopener">Buy now (PayPal)</a>
-      <a href="mailto:${p.inquiryEmail||'blueartjohnny@gmail.com'}?subject=Purchase%20Inquiry%3A%20${encodeURIComponent(p.title)}">Hold / Ask a question</a>
+      ${sold ? '' : `<a class="btn" href="${mailto(p)}">Email me about this painting</a>`}
+      ${!sold && p.paypal ? `<a class="btn quiet" href="${esc(p.paypal)}" target="_blank" rel="noopener">Pay with PayPal</a>` : ''}
+      <a class="btn quiet" href="${INSTAGRAM}" target="_blank" rel="noopener">Message me on Instagram</a>
     </div>
-    <div class="meta">Shipping: ${p.shipping||'Crated & shipped via fine art freight. US estimate $400–$600; international quoted.'}</div>
-  </div></div>`;
-  modal.classList.remove('hidden');
+    <p class="ship">${esc(p.shipping || '')}</p>
+    ${p.sellSheet ? `<p class="ship"><a href="${esc(p.sellSheet)}" target="_blank" rel="noopener">Download the sell sheet (PDF)</a></p>` : ''}`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  if (push) history.replaceState(null, '', '#' + id);
 }
-document.addEventListener('DOMContentLoaded',()=>{
-  loadProducts();
-  document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.add('hidden'));
-  document.getElementById('modal').addEventListener('click',e=>{ if(e.target.id==='modal') e.currentTarget.classList.add('hidden'); });
-});
+
+async function init() {
+  let data;
+  try {
+    data = await (await fetch('products.json')).json();
+  } catch (e) {
+    document.querySelectorAll('.row').forEach(r => r.remove());
+    document.querySelector('.intro').insertAdjacentHTML('beforeend',
+      `<p>The paintings didn't load. Refresh the page, or email <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`);
+    return;
+  }
+  data.products.forEach(p => { byId[p.id] = p; });
+
+  document.querySelectorAll('[data-slot]').forEach(slot => {
+    const p = byId[slot.dataset.slot];
+    if (p) slot.replaceWith(pieceEl(p)); else slot.remove();
+  });
+  document.querySelectorAll('[data-row]').forEach(row => {
+    const first = row.firstChild;
+    row.dataset.row.split(',').forEach(id => { if (byId[id]) row.insertBefore(pieceEl(byId[id]), first); });
+  });
+
+  const grid = document.getElementById('earlierGrid');
+  (data.earlier || []).forEach(src => {
+    const img = document.createElement('img');
+    img.src = src; img.alt = 'Earlier painting'; img.loading = 'lazy';
+    grid.appendChild(img);
+  });
+
+  const dlg = document.getElementById('viewer');
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => {
+    if (byId[location.hash.slice(1)]) history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  // A link such as johnnysblueart.com/#fair-enough opens that painting.
+  const openFromHash = () => { const id = location.hash.slice(1); if (byId[id]) openViewer(id, false); };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+}
+
+document.addEventListener('DOMContentLoaded', init);

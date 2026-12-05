@@ -3,82 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Johnny's Blue Art — Originals & Commissions</title>
-  <meta name="description" content="Original abstract expressionist paintings by Johnny. Shop available works, request commissions, and explore the portfolio.">
+  <title>Johnny's Blue Art | Original paintings</title>
+  <meta name="description" content="Original paintings by Johnny. Oil stick and acrylic on canvas. The cartoons I grew up on, painted the way they felt. One-of-one originals, no prints.">
+  <meta property="og:title" content="Johnny's Blue Art">
+  <meta property="og:description" content="The cartoons I grew up on, painted the way they felt. One-of-one originals.">
+  <meta property="og:image" content="https://johnnysblueart.com/assets/wall.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container header-inner">
-    <h1 class="logo">Johnny’s Blue Art</h1>
-    <nav>
-      <a href="#gallery">Gallery</a>
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
-      <a href="#commissions">Commissions</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
+
+<header class="top">
+  <a class="name" href="#top">Johnny's Blue Art</a>
+  <nav aria-label="Sections">
+    <a href="#paintings">Paintings</a>
+    <a href="#earlier">Earlier work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="container hero-inner">
-    <h2>Abstract expressionism with pulse.</h2>
-    <p>One-of-one originals. Built with color, motion, and mood.</p>
-    <a class="button" href="#shop">Shop available works</a> <a class="button" href="untitled-3.html" style="margin-left:8px;">View Untitled #3</a>
-  </div>
-</section>
+<main id="top">
 
-<section id="gallery" class="section">
-  <div class="container">
-    <h3>Portfolio highlights</h3>
-    <div id="masonry" class="masonry"></div>
-  </div>
-</section>
+  <section class="wall first" aria-label="Introduction">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="row hero-row">
+      <div class="slot" data-slot="all-at-once"></div>
+      <div class="intro">
+        <h1>The cartoons I grew up on, painted the way they felt.</h1>
+        <p>Oil stick and acrylic on canvas. Every painting here is the only one of its kind. I don't make prints.</p>
+        <p><a class="btn" href="#paintings">See what's available</a></p>
+      </div>
+    </div>
+  </section>
 
-<section id="shop" class="section alt">
-  <div class="container">
-    <h3>Available works</h3>
-    <div id="products" class="products"></div>
-    <p class="hint">Tap a piece for details, pricing, and how to purchase.</p>
-  </div>
-</section>
+  <section class="wall" id="paintings">
+    <h2>Available paintings</h2>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="row" data-row="fair-enough,recess,on-pause"></div>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="row last-row" data-row="first-crush,what-i-didnt-see">
+      <aside class="note">
+        <h3>How buying works</h3>
+        <p>Email or message me about the painting you want. I'll confirm it's still available and send a shipping quote. Nothing is charged until you've seen the full cost.</p>
+      </aside>
+    </div>
+  </section>
 
-<section id="about" class="section">
-  <div class="container narrow">
-    <h3>About the artist</h3>
-    <p>Johnny is a New York–based abstract expressionist whose work blends lyrical gesture with bold color fields.</p>
-  </div>
-</section>
+  <section class="wall" id="earlier">
+    <h2>Earlier work</h2>
+    <p class="lede">Before the characters I made drip paintings and fields of color. Untitled #3 is from that period and is available.</p>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="row wide-row" data-row="untitled-3"></div>
+    <div class="shelf" id="earlierGrid" aria-label="Earlier paintings"></div>
+    <p class="hint">Ask about any of these and I'll tell you what's still in the studio.</p>
+  </section>
 
-<section id="commissions" class="section alt">
-  <div class="container narrow">
-    <h3>Commissions</h3>
-    <p>Looking for a custom size or palette? Johnny accepts a limited number of commissions each quarter.</p>
-    <a class="button" href="mailto:blueartjohnny@gmail.com?subject=Commission%20Inquiry%20-%20Johnny%27s%20Blue%20Art">Request a commission</a>
-  </div>
-</section>
+  <section class="plain" id="about">
+    <div class="cols">
+      <div>
+        <h2>About</h2>
+        <p>I paint in New York. I started with drip paintings and color, working things out through paint. The characters came later: the cartoons I grew up on, painted the way they felt.</p>
+        <p>Most of the base is acrylic and gesso. The figures are drawn straight onto the canvas with oil sticks.</p>
+      </div>
+      <div>
+        <h2>Commissions</h2>
+        <p>I take a small number of commissions. Tell me the size you have in mind and what you want it to be about.</p>
+        <p><a class="btn" href="mailto:blueartjohnny@gmail.com?subject=Commission%20inquiry">Ask about a commission</a></p>
+      </div>
+      <div id="contact">
+        <h2>Contact</h2>
+        <p><a href="mailto:blueartjohnny@gmail.com">blueartjohnny@gmail.com</a></p>
+        <p><a href="https://instagram.com/johnnys_blue_art" target="_blank" rel="noopener">@johnnys_blue_art on Instagram</a></p>
+      </div>
+    </div>
+  </section>
 
-<section id="contact" class="section">
-  <div class="container narrow">
-    <h3>Contact</h3>
-    <p>Email: <a href="mailto:blueartjohnny@gmail.com">blueartjohnny@gmail.com</a> • Instagram: <a href="https://instagram.com/johnnys_blue_art" target="_blank">@johnnys_blue_art</a></p>
-  </div>
-</section>
+</main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <small>&copy; 2025 Johnny’s Blue Art • All rights reserved</small>
-  </div>
+<footer class="floor">
+  <div class="baseboard" aria-hidden="true"></div>
+  <div class="boards"><small>&copy; 2026 Johnny's Blue Art</small></div>
 </footer>
 
-<div id="modal" class="modal hidden">
-  <div class="modal-content">
-    <button id="closeModal" aria-label="Close">&times;</button>
-    <div id="modalBody"></div>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+  <div class="viewer-grid">
+    <div class="viewer-images" id="viewerImages"></div>
+    <div class="viewer-info" id="viewerInfo"></div>
   </div>
-</div>
+</dialog>
 
+<noscript><p style="padding:24px">This page needs JavaScript to show the paintings. You can also email blueartjohnny@gmail.com.</p></noscript>
 <script src="script.js" defer></script>
 </body>
 </html>
